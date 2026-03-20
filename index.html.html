@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookbridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Restablecimiento de estilos básicos */
+        body, h1, h2, h3, p, ul, li {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Garamond', serif; /* Usamos Garamond para un toque literario */
+            background-color: #2D142C; /* El color de fondo púrpura muy oscuro general */
+            color: #D6A4CC; /* Color de texto claro por defecto (rosa pálido) */
+            line-height: 1.6;
+        }
+
+        /* Contenedor principal que centra y limita el ancho */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- SECCIÓN 1: HÉROE/ENCABEZADO --- */
+        .hero-section {
+            background-color: #4A264D; /* Color de fondo del bloque superior */
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #EACEE8; /* Un rosa más claro para el "logo" */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #D6A4CC;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .user-icon {
+            font-size: 20px;
+            color: #D6A4CC;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-text {
+            width: 50%;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            color: #EACEE8;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+        }
+
+        /* ESTILO ACTUALIZADO PARA QUE LA IMAGEN LLENE EL ESPACIO */
+        .hero-books-container {
+            width: 350px; /* Ancho fijo para el contenedor */
+            height: 300px; /* Altura fija para el contenedor */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Eliminamos fondos o bordes de prueba */
+        }
+
+        .hero-books-container img {
+            /* ESTO HACE QUE LA IMAGEN LLENE EL CONTENEDOR */
+            width: 100%;
+            height: 100%;
+            /* 'contain' asegura que toda la imagen sea visible sin cortarse,
+               pero se estira para llenar el ancho/alto máximo.
+               Usa 'cover' si prefieres que llene todo aunque se corte un poco. */
+            object-fit: contain; 
+        }
+
+        /* --- SECCIÓN 2: BÚSQUEDA Y ACCIONES --- */
+        .action-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .action-left {
+            width: 40%;
+            background-color: #4A264D;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* ESTILO ACTUALIZADO PARA QUE LA IMAGEN PEQUEÑA LLENE EL ESPACIO */
+        .action-books-container {
+            width: 100%;
+            height: 220px; /* Altura del "cuadro" */
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* Eliminamos fondos o bordes de prueba */
+        }
+
+        .action-books-container img {
+            /* ESTO HACE QUE LA IMAGEN LLENE EL CONTENEDOR */
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Mantenemos la proporción de los libros */
+        }
+
+        .search-bar-top {
+            width: 100%;
+            height: 30px;
+            background-color: #EACEE8;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: none;
+            padding: 0 15px;
+            color: #4A264D;
+        }
+
+        .action-right {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Botones de acción */
+        .action-btn {
+            background-color: #EACEE8;
+            color: #4A264D;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-family: 'Garamond', serif;
+        }
+
+        .action-btn:hover {
+            background-color: white;
+        }
+
+        /* --- SECCIÓN 3: GÉNEROS POPULARES --- */
+        .genres-section {
+            background-color: #4A264D;
+            padding: 30px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .genres-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .genres-header h2 {
+            font-size: 36px;
+            color: #EACEE8;
+            font-weight: normal;
+        }
+
+        .explore-more {
+            text-decoration: none;
+            color: #D6A4CC;
+            font-size: 14px;
+        }
+
+        .genres-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .genre-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ESTILO ACTUALIZADO PARA QUE LAS IMÁGENES DE GÉNERO LLENEN EL CUADRO */
+        .genre-image-container {
+            width: 100%;
+            height: 180px; /* Altura del "cuadro" */
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* Eliminamos fondos o bordes de prueba */
+            border-radius: 8px;
+        }
+
+        .genre-image-container img {
+            /* ESTO HACE QUE LA IMAGEN LLENE EL CONTENEDOR */
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Usamos contain para ver todo el icono */
+        }
+        .genre-card h3 {
+            font-size: 20px;
+            font-weight: normal;
+            margin-top: 10px;
+            color: #EACEE8;
+        }
+
+        /* --- SECCIÓN 4: TESTIMONIOS (¿QUÉ DICEN NUESTROS USUARIOS?) --- */
+        .testimonials-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .testimonials-title {
+            color: #D6A4CC;
+            margin-bottom: 25px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .testimonial-card {
+            background-color: #4A264D;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Placeholder para avatar de usuario */
+        .user-avatar-placeholder {
+            width: 25px;
+            height: 25px;
+            background-color: #EACEE8;
+            border-radius: 50%;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #EACEE8;
+        }
+
+        /* --- SECCIÓN 5: PIE DE PÁGINA (CONTACTO Y ENLACES) --- */
+        .footer-section {
+            background-color: rgba(74, 38, 77, 0.5); /* Ligeramente más claro */
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .contact-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .contact-cta h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: #EACEE8;
+        }
+
+        .contact-cta .contact-btn {
+            background: none;
+            border: none;
+            color: #EACEE8;
+            font-size: 28px;
+            cursor: pointer;
+            font-family: 'Garamond', serif;
+        }
+
+        .footer-links-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        .footer-column h4 {
+            color: #D6A4CC;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #D6A4CC;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-right: 20px;
+        }
+
+        .social-icons a {
+            color: #EACEE8;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: white;
+        }
+
+        .copyright-bar {
+            background-color: rgba(45, 20, 44, 0.8);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #D6A4CC;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <header class="hero-section">
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#">Sign Up</a>
+                    <a href="#">Log In</a>
+                </div>
+                <div class="user-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Bookbridge</h1>
+                    <p>Read whatever you like!</p>
+                </div>
+                <div class="hero-books-container">
+                    <img src="12.jpg" alt="Pila de libros con libro abierto">
+                </div>
+            </div>
+        </header>
+
+        <section class="action-section">
+            <div class="action-left">
+                <div class="action-books-container">
+                    <img src="2.jpg" alt="persona leyendo">
+                </div>
+                <input type="text" class="search-bar-top" placeholder="Buscar...">
+            </div>
+            <div class="action-right">
+                <button class="action-btn">Explore genres</button>
+                <button class="action-btn">Customize your list</button>
+                <button class="action-btn">Write your thoughts!</button>
+            </div>
+        </section>
+
+        <section class="genres-section">
+            <div class="genres-header">
+                <h2>Popular Genres</h2>
+                <a href="#" class="explore-more">Explore More</a>
+            </div>
+            <div class="genres-grid">
+                <div class="genre-card">
+                    <div class="genre-image-container">
+                        <img src="3.jpg" alt="Género Romance">
+                    </div>
+                    <h3>Romance</h3>
+                </div>
+                <div class="genre-card">
+                    <div class="genre-image-container">
+                        <img src="4.jpg" alt="Género Terror">
+                    </div>
+                    <h3>Terror</h3>
+                </div>
+                <div class="genre-card">
+                    <div class="genre-image-container">
+                        <img src="imagen 5.jpg" alt="Género Fantasy">
+                    </div>
+                    <h3>Fantasy</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <h4 class="testimonials-title">What Our Users Say!</h4>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>“Esta plataforma me ha permitido descubrir tantos nuevos autores y géneros que nunca antes habría considerado. ¡Increíble biblioteca!”</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-user">
+                        <div class="user-avatar-placeholder"></div>
+                        <span class="user-name">Cristalcxn</span>
+                    </div>
+                    <p>“El proceso para organizar mis lecturas es tan simple y funcional. Me encanta.”</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-user">
+                        <div class="user-avatar-placeholder"></div>
+                        <span class="user-name">Keysi Almonte</span>
+                    </div>
+                    <p>“La calidad y variedad de títulos son impresionantes. ¡Lo recomiendo muchisimo!”</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-user">
+                        <div class="user-avatar-placeholder"></div>
+                        <span class="user-name">Karla P.C</span>
+                    </div>
+                    <p>“He conocido a tanta gente con intereses similares a través de los foros. ¡Esta es la mejor comunidad de lectura!”</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-section">
+            <div class="contact-cta">
+                <h2>Want To Know More?</h2>
+                <button class="contact-btn">Contact Us</button>
+            </div>
+            
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h4>Links</h4>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Tags</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <a href="#">Home</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">FAQ's</a>
+                </div>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-x-twitter"></a> <a href="#" class="fab fa-instagram"></a>
+            </div>
+
+            <div class="copyright-bar">
+                <span>+809 324 7417</span>
+                <span>© 2026 Arlennis Carela, DC. Todos los derechos reservados. @Bookbridge.com</span>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
